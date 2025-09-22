@@ -1,0 +1,624 @@
+Dj, [22-09-2025 23:09]
+# Complete FinFre Website Code
+
+Here's the complete, fixed HTML code for the FinFre finance learning website:
+
+`html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FinFre: A free step-by-step finance learning roadmap with live market updates and 100+ case studies.">
+    <meta name="keywords" content="finance learning, free finance course, financial education, case studies, market data">
+    <meta name="author" content="FinFre">
+    <title>FinFre - Complete Finance Learning Roadmap</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, #0056b3, #007bff);
+            color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 86, 179, 0.3);
+        }
+        
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        h2 {
+            color: #0056b3;
+            border-bottom: 3px solid #007bff;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        
+        h3 {
+            color: #0056b3;
+            margin: 25px 0 15px 0;
+            font-size: 1.3em;
+        }
+        
+        h4 {
+            color: #495057;
+            margin: 20px 0 10px 0;
+        }
+        
+        .section {
+            margin: 30px 0;
+            padding: 25px;
+            border: 1px solid #dee2e6;
+            border-radius: 10px;
+            background-color: #ffffff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        
+        .section:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+        
+        ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        
+        ul li {
+            margin: 12px 0;
+            padding: 10px;
+            background-color: #f8f9fa;
+            border-left: 4px solid #007bff;
+            border-radius: 5px;
+            transition: background-color 0.2s ease;
+        }
+        
+        ul li:hover {
+            background-color: #e9ecef;
+        }
+        
+        ul li::before {
+            content: "📚 ";
+            margin-right: 8px;
+        }
+        
+        a {
+            color: #007bff;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        a:hover {
+            color: #0056b3;
+            text-decoration: underline;
+        }
+        
+        .widget-container {
+            margin: 25px 0;
+            height: 450px;
+            border: 2px solid #dee2e6;
+            border-radius: 10px;
+            overflow: hidden;
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .widget-fallback {
+            padding: 40px;
+            text-align: center;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border: 2px dashed #6c757d;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+
+Dj, [22-09-2025 23:09]
+gap: 20px;
+            margin: 25px 0;
+        }
+        
+        .card {
+            padding: 20px;
+            border: 1px solid #dee2e6;
+            border-radius: 10px;
+            background-color: #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.2s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+        
+        .study-tip {
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 25px 0;
+            border-left: 5px solid #2196f3;
+            box-shadow: 0 2px 10px rgba(33, 150, 243, 0.2);
+        }
+        
+        .checklist {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        
+        .checklist li {
+            margin: 10px 0;
+            padding: 8px;
+            background-color: rgba(255,255,255,0.7);
+            border-radius: 5px;
+        }
+        
+        .checklist li::before {
+            content: "";
+            margin-right: 8px;
+        }
+        
+        .progress-bar {
+            background-color: #e9ecef;
+            border-radius: 10px;
+            height: 20px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            background: linear-gradient(90deg, #28a745, #20c997);
+            height: 100%;
+            border-radius: 10px;
+            transition: width 0.3s ease;
+        }
+        
+        .case-study-category {
+            background-color: #f8f9fa;
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #28a745;
+        }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+            border: 1px solid #ffc107;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 2px 8px rgba(255, 193, 7, 0.3);
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 30px;
+            background-color: #343a40;
+            color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .emoji {
+            font-size: 1.2em;
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 15px;
+            }
+            
+            header {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+            
+            .section {
+                padding: 20px;
+                margin: 20px 0;
+            }
+            
+            .widget-container {
+                height: 300px;
+            }
+            
+            .grid-container {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .card {
+                padding: 15px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+            
+            header {
+                padding: 15px;
+            }
+            
+            h1 {
+                font-size: 1.8em;
+            }
+            
+            .section {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🎓 FinFre - Finance Learning Roadmap</h1>
+        <p>Your complete step-by-step guide to mastering finance using 100% free learning materials. From personal finance basics to advanced corporate finance - all resources verified and regularly updated.</p>
+        <div class="progress-bar">
+            <div class="progress-fill" style="width: 0%" id="progressBar"></div>
+        </div>
+        <p><em>Track your progress as you complete each learning step!</em></p>
+    </header>
+
+Dj, [22-09-2025 23:09]
+<main>
+        <div class="highlight-box">
+            <h3>🚀 Welcome to Your Finance Journey!</h3>
+            <p><strong>What you'll gain:</strong> Practical financial knowledge, real-world case study analysis, live market awareness, and career-ready skills - all completely free!</p>
+            <p><strong>Time commitment:</strong> 2-3 hours per week | <strong>Duration:</strong> 3-6 months | <strong>Cost:</strong> $0</p>
+        </div>
+
+        <section class="section">
+            <h2>📊 Step 1: Personal Finance Basics</h2>
+            <p>Master money management, budgeting, and saving fundamentals before diving into complex finance topics.</p>
+            <ul>
+                <li><a href="https://www.khanacademy.org/college-careers-more/personal-finance" target="_blank">Khan Academy: Personal Finance Course</a> - Interactive lessons covering budgeting, saving, and debt management</li>
+                <li><a href="https://www.youtube.com/watch?v=HQzoZfc3GwQ" target="_blank">YouTube: Complete Personal Finance Course (2+ Hours)</a> - Comprehensive video series covering all basics</li>
+                <li><a href="https://www.investopedia.com/personal-finance-4427760" target="_blank">Investopedia: Personal Finance Guide</a> - Detailed articles on personal financial planning</li>
+                <li><a href="https://www.mint.com/blog/budgeting-101/" target="_blank">Mint: Budgeting 101 Guide</a> - Practical budgeting strategies and tools</li>
+            </ul>
+            <div class="study-tip">
+                <p><strong>💡 Study Tip:</strong> Practice by creating your own budget and tracking expenses for one month. This hands-on experience will reinforce the theoretical concepts.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>📈 Step 2: Accounting Fundamentals</h2>
+            <p>Learn to read financial statements, understand cash flows, and interpret business financial health.</p>
+            <ul>
+                <li><a href="https://www.khanacademy.org/economics-finance-domain/core-finance/accounting-and-financial-stateme" target="_blank">Khan Academy: Accounting and Financial Statements</a> - Comprehensive accounting course with practice exercises</li>
+                <li><a href="https://www.youtube.com/watch?v=T4bs7_Thj4o" target="_blank">YouTube: Accounting Basics Full Course (3+ Hours)</a> - Complete accounting fundamentals tutorial</li>
+                <li><a href="https://openstax.org/details/books/principles-financial-accounting" target="_blank">OpenStax: Financial Accounting Textbook (Free PDF)</a> - University-level accounting textbook</li>
+                <li><a href="https://ocw.mit.edu/courses/15-515-financial-accounting-summer-2003/" target="_blank">MIT OpenCourseWare: Financial Accounting</a> - MIT's complete accounting course materials</li>
+                <li><a href="https://www.sec.gov/investor/pubs/begfinstmtguide.htm" target="_blank">SEC: Beginner's Guide to Financial Statements</a> - Official government guide to reading financial statements</li>
+            </ul>
+            <div class="study-tip">
+                <p><strong>💡 Study Tip:</strong> Download annual reports (10-K forms) from companies you know and practice reading their financial statements. Start with simple companies before moving to complex ones.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>🌍 Step 3: Economics for Finance</h2>
+            <p>Understand economic principles, market dynamics, and how macroeconomic factors impact financial decisions.</p>
+            <ul>
+                <li><a href="https://www.khanacademy.org/economics-finance-domain" target="_blank">Khan Academy: Economics</a> - Complete economics curriculum from micro to macro</li>
+
+Dj, [22-09-2025 23:09]
+<li><a href="https://www.youtube.com/watch?v=3ez10ADR_gM" target="_blank">YouTube: Economics Explained Full Course</a> - Comprehensive economics fundamentals</li>
+                <li><a href="https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2018/" target="_blank">MIT OpenCourseWare: Principles of Microeconomics</a> - MIT's microeconomics course</li>
+                <li><a href="https://openstax.org/details/books/principles-economics-2e" target="_blank">OpenStax: Economics Textbook (Free PDF)</a> - Complete economics textbook</li>
+                <li><a href="https://www.coursera.org/learn/microeconomics" target="_blank">Coursera: Microeconomics Principles (Audit for Free)</a> - University-level microeconomics course</li>
+            </ul>
+            <div class="study-tip">
+                <p><strong>💡 Study Tip:</strong> Connect economic news to theoretical concepts. Read financial news daily and identify supply/demand factors, market forces, and economic indicators in real situations.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>🏢 Step 4: Corporate Finance Basics</h2>
+            <p>Explore how businesses make financial decisions, manage capital structure, and create shareholder value.</p>
+            <ul>
+                <li><a href="https://www.youtube.com/watch?v=WEDIj9JBTC8" target="_blank">YouTube: Corporate Finance Full Course (4+ Hours)</a> - Comprehensive corporate finance tutorial</li>
+                <li><a href="https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/" target="_blank">MIT OpenCourseWare: Finance Theory I</a> - MIT's corporate finance course</li>
+                <li><a href="https://www.khanacademy.org/economics-finance-domain/core-finance" target="_blank">Khan Academy: Finance and Capital Markets</a> - Corporate finance and valuation concepts</li>
+                <li><a href="https://openstax.org/details/books/principles-managerial-accounting" target="_blank">OpenStax: Managerial Accounting (Free PDF)</a> - Corporate financial decision-making</li>
+                <li><a href="https://www.youtube.com/watch?v=dTTQmdmkCN0" target="_blank">YouTube: Financial Modeling Crash Course</a> - Practical financial modeling skills</li>
+            </ul>
+            <div class="study-tip">
+                <p><strong>💡 Study Tip:</strong> Build simple financial models in Excel/Google Sheets. Start with basic DCF models and gradually increase complexity. Practice with real company data.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>📊 Step 5: Investment & Markets</h2>
+            <p>Master investment principles, portfolio theory, market analysis, and trading strategies.</p>
+            <ul>
+                <li><a href="https://www.khanacademy.org/economics-finance-domain/core-finance" target="_blank">Khan Academy: Finance and Capital Markets</a> - Complete investment and markets course</li>
+                <li><a href="https://www.youtube.com/watch?v=f5j9v9dfinQ" target="_blank">YouTube: Stock Market for Beginners (2+ Hours)</a> - Comprehensive stock market tutorial</li>
+                <li><a href="https://www.investopedia.com/articles/basics/06/invest1000.asp" target="_blank">Investopedia: Complete Investing Guide</a> - From basics to advanced investing strategies</li>
+                <li><a href="https://www.sec.gov/investor/pubs/inwsmf.htm" target="_blank">SEC.gov: Investment Education</a> - Official investment education resources</li>
+                <li><a href="https://www.bogleheads.org/wiki/Getting_started" target="_blank">Bogleheads: Investment Philosophy</a> - Long-term investment strategies</li>
+                <li><a href="https://www.youtube.com/watch?v=gFQNPmLKj1k" target="_blank">YouTube: Portfolio Theory Explained</a> - Modern portfolio theory and diversification</li>
+
+Dj, [22-09-2025 23:09]
+</ul>
+            <div class="study-tip">
+                <p><strong>💡 Study Tip:</strong> Create a mock investment portfolio using paper trading platforms. Track your decisions and analyze performance over time. Study your mistakes and successes.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>📡 Live Financial Updates & Market Intelligence</h2>
+            <p>Stay informed with real-time market data, economic indicators, and breaking financial news from multiple sources.</p>
+            
+            <h3>🌐 Real-Time Market Data</h3>
+            <div class="widget-container">
+                <div class="tradingview-widget-container">
+                    <div class="tradingview-widget-container__widget"></div>
+                    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js" async>
+                    {
+                      "colorTheme": "light",
+                      "dateRange": "1D",
+                      "showChart": true,
+                      "locale": "en",
+                      "largeChartUrl": "",
+                      "isTransparent": false,
+                      "showSymbolLogo": true,
+                      "showFloatingTooltip": false,
+                      "width": "100%",
+                      "height": "400",
+                      "plotLineColorGrowing": "rgba(41, 98, 255, 1)",
+                      "plotLineColorFalling": "rgba(41, 98, 255, 1)",
+                      "gridLineColor": "rgba(240, 243, 250, 0)",
+                      "scaleFontColor": "rgba(120, 123, 134, 1)",
+                      "belowLineFillColorGrowing": "rgba(41, 98, 255, 0.12)",
+                      "belowLineFillColorFalling": "rgba(41, 98, 255, 0.12)",
+                      "belowLineFillColorGrowingBottom": "rgba(41, 98, 255, 0)",
+                      "belowLineFillColorFallingBottom": "rgba(41, 98, 255, 0)",
+                      "symbolActiveColor": "rgba(41, 98, 255, 0.12)",
+                      "tabs": [
+                        {
+                          "title": "Indices",
+                          "symbols": [
+                            {"s": "FOREXCOM:SPXUSD", "d": "S&P 500"},
+                            {"s": "FOREXCOM:NSXUSD", "d": "US 100"},
+                            {"s": "FOREXCOM:DJI", "d": "Dow 30"},
+                            {"s": "INDEX:NKY", "d": "Nikkei 225"},
+                            {"s": "INDEX:DEU40", "d": "DAX Index"},
+                            {"s": "FOREXCOM:UKXGBP", "d": "UK 100"}
+                          ]
+                        },
+                        {
+                          "title": "Futures",
+                          "symbols": [
+                            {"s": "CME_MINI:ES1!", "d": "S&P 500"},
+                            {"s": "CME:6E1!", "d": "Euro"},
+                            {"s": "COMEX:GC1!", "d": "Gold"},
+                            {"s": "NYMEX:CL1!", "d": "Crude Oil"},
+                            {"s": "NYMEX:NG1!", "d": "Natural Gas"},
+                            {"s": "CBOT:ZC1!", "d": "Corn"}
+                          ]
+                        },
+                        {
+                          "title": "Forex",
+                          "symbols": [
+                            {"s": "FX:EURUSD", "d": "EUR to USD"},
+                            {"s": "FX:GBPUSD", "d": "GBP to USD"},
+                            {"s": "FX:USDJPY", "d": "USD to JPY"},
+                            {"s": "FX:USDCHF", "d": "USD to CHF"},
+                            {"s": "FX:AUDUSD", "d": "AUD to USD"},
+                            {"s": "FX:USDCAD", "d": "USD to CAD"}
+                          ]
+                        }
+                      ]
+                    }
+
+Dj, [22-09-2025 23:09]
+</script>
+                </div>
+            </div>
+            <div class="widget-fallback" style="display:none;">
+                <p><strong>📊 Market widget unavailable.</strong><br>Visit <a href="https://www.tradingview.com/" target="_blank">TradingView</a> directly for live market data.</p>
+            </div>
+
+            <h3>📅 Economic Calendar</h3>
+            <div class="widget-container">
+                <div class="tradingview-widget-container">
+                    <div class="tradingview-widget-container__widget"></div>
+                    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-events.js" async>
+                    {
+                      "colorTheme": "light",
+                      "isTransparent": false,
+                      "width": "100%",
+                      "height": "400",
+                      "locale": "en",
+                      "importanceFilter": "-1,0,1"
+                    }
+                    </script>
+                </div>
+            </div>
+            <div class="widget-fallback" style="display:none;">
+                <p><strong>📅 Economic calendar unavailable.</strong><br>Visit <a href="https://www.investing.com/economic-calendar/" target="_blank">Investing.com Economic Calendar</a> for upcoming events.</p>
+            </div>
+
+            <h3>📰 Financial News Feed</h3>
+            <div class="widget-container">
+                <div class="tradingview-widget-container">
+                    <div class="tradingview-widget-container__widget"></div>
+                    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-timeline.js" async>
+                    {
+                      "feedMode": "all_symbols",
+                      "colorTheme": "light",
+                      "isTransparent": false,
+                      "displayMode": "regular",
+                      "width": "100%",
+                      "height": "400",
+                      "locale": "en"
+                    }
+                    </script>
+                </div>
+            </div>
+            <div class="widget-fallback" style="display:none;">
+                <p><strong>📰 News feed unavailable.</strong><br>Visit <a href="https://www.reuters.com/business/finance/" target="_blank">Reuters Finance</a> for latest financial news.</p>
+            </div>
+
+            <h3>🔗 Alternative Free Financial Data Sources</h3>
+            <div class="grid-container">
+                <div class="card">
+                    <h4>🏛️ Government Sources</h4>
+                    <ul>
+                        <li><a href="https://www.federalreserve.gov/data.htm" target="_blank">Federal Reserve Economic Data (FRED)</a></li>
+                        <li><a href="https://www.bls.gov/data/" target="_blank">Bureau of Labor Statistics</a></li>
+                        <li><a href="https://www.treasury.gov/resource-center/data-chart-center/Pages/index.aspx" target="_blank">Treasury Department Data</a></li>
+                        <li><a href="https://www.census.gov/econ/" target="_blank">Census Bureau Economic Indicators</a></li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h4>🌍 International Data</h4>
+                    <ul>
+                        <li><a href="https://data.worldbank.org/" target="_blank">World Bank Open Data</a></li>
+                        <li><a href="https://www.imf.org/en/Data" target="_blank">IMF Economic Data</a></li>
+                        <li><a href="https://data.oecd.org/" target="_blank">OECD Statistics</a></li>
+                        <li><a href="https://www.ecb.europa.eu/stats/html/index.en.html" target="_blank">European Central Bank Statistics</a></li>
+                    </ul>
+                </div>
+
+Dj, [22-09-2025 23:09]
+<div class="card">
+                    <h4>📊 Market Analysis</h4>
+                    <ul>
+                        <li><a href="https://finance.yahoo.com/" target="_blank">Yahoo Finance</a></li>
+                        <li><a href="https://www.sec.gov/edgar.shtml" target="_blank">SEC EDGAR Database</a></li>
+                        <li><a href="https://www.investopedia.com/markets/" target="_blank">Investopedia Markets</a></li>
+                        <li><a href="https://www.marketwatch.com/" target="_blank">MarketWatch</a></li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h4>₿ Cryptocurrency Data</h4>
+                    <ul>
+                        <li><a href="https://coinmarketcap.com/" target="_blank">CoinMarketCap</a></li>
+                        <li><a href="https://www.coingecko.com/" target="_blank">CoinGecko</a></li>
+                        <li><a href="https://coinbase.com/price" target="_blank">Coinbase Price Tracker</a></li>
+                        <li><a href="https://messari.io/" target="_blank">Messari Research</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="study-tip">
+                <h4>🔍 Weekly Market Analysis Checklist</h4>
+                <ul class="checklist">
+                    <li>☐ Review major market movements and underlying causes</li>
+                    <li>☐ Analyze 2-3 case studies from the comprehensive list below</li>
+                    <li>☐ Check economic calendar for upcoming high-impact events</li>
+                    <li>☐ Read latest regulatory announcements and policy changes</li>
+                    <li>☐ Follow major earnings reports and their market impact</li>
+                    <li>☐ Monitor central bank communications and policy signals</li>
+                    <li>☐ Track sector rotation trends and emerging themes</li>
+                    <li>☐ Update your learning journal with key insights</li>
+                </ul>
+                <p><strong>💡 Pro Tip:</strong> Create a weekly journal documenting market events, your analysis, and lessons learned. This builds real-world application skills that complement theoretical learning and prepares you for finance interviews.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>📚 Top 100+ Financial Case Studies (Free Access)</h2>
+            <p>Master finance through real-world scenarios, corporate decisions, and market events that shaped the global business landscape. All resources are freely accessible and organized by category for structured learning progression.</p>
+            
+            <div class="highlight-box">
+                <h4>🎯 How to Use These Case Studies</h4>
+                <p><strong>For each case study, analyze:</strong></p>
+                <ul style="margin-top: 10px;">
+                    <li>• <strong>Financial Decisions:</strong> What choices were made and why?</li>
+                    <li>• <strong>Market Conditions:</strong> What was the economic environment?</li>
+                    <li>• <strong>Regulatory Environment:</strong> What rules and oversight existed?</li>
+                    <li>• <strong>Stakeholder Impact:</strong> Who was affected and how?</li>
+                    <li>• <strong>Lessons Learned:</strong> What can be applied to future situations?</li>
+                    <li>• <strong>Alternative Outcomes:</strong> What if different decisions were made?</li>
+                </ul>
+            </div>
+            
+            <div class="case-study-category">
+                <h3>🚨 Corporate Financial Scandals & Fraud (15 Cases)</h3>
+                <ul>
+                    <li><a href="https://www.investopedia.com/updates/enron-scandal-summary/" target="_blank">The Enron Scandal (2001)</a> - How accounting fraud and energy trading manipulation destroyed America's 7th largest company</li>
+
+Dj, [22-09-2025 23:09]
+<li><a href="https://www.investopedia.com/articles/stocks/09/lehman-brothers-collapse.asp" target="_blank">Lehman Brothers Collapse (2008)</a> - Investment bank failure that triggered the global financial crisis</li>
+                    <li><a href="https://www.sec.gov/news/studies/2011/929study.pdf" target="_blank">Bernie Madoff Ponzi Scheme (PDF)</a> - The largest financial fraud in US history: $65 billion stolen</li>
+                    <li><a href="https://www.investopedia.com/articles/economics/09/worldcom-collapse.asp" target="_blank">WorldCom Accounting Scandal</a> - $11 billion accounting fraud that bankrupted the telecommunications giant</li>
+                    <li><a href="https://www.youtube.com/watch?v=DYbT-5_iMSs" target="_blank">Wells Fargo Account Fraud Scandal (Video)</a> - How millions of fake accounts destroyed customer trust</li>
+                    <li><a href="https://www.federalreservehistory.org/essays/savings_and_loan_crisis" target="_blank">Savings and Loan Crisis (1980s-1990s)</a> - Banking industry collapse that cost taxpayers $500+ billion</li>
+                    <li><a href="https://www.investopedia.com/articles/economics/08/tyco-corporate-scandal.asp" target="_blank">Tyco International Scandal</a> - Executive misconduct and corporate looting at industrial conglomerate</li>
+                    <li><a href="https://www.sec.gov/litigation/litrel/litrel17.htm" target="_blank">HealthSouth Corporation Fraud</a> - $2.7 billion earnings overstatement in healthcare services</li>
+                    <li><a href="https://www.youtube.com/watch?v=f-DBfQFIKEE" target="_blank">Theranos: The $9 Billion Fraud (Video)</a> - Healthcare startup's fake blood-testing technology</li>
+                    <li><a href="https://www.investopedia.com/articles/economics/09/american-insurance-group-aig-bailout.asp" target="_blank">AIG Bailout Case Study</a> - Insurance giant's near-collapse and $182 billion government rescue</li>
+                    <li><a href="https://www.youtube.com/watch?v=T2IaJwkqgPk" target="_blank">Volkswagen Emissions Scandal (Video)</a> - Corporate fraud in automotive industry and market impact</li>
+                    <li><a href="https://www.sec.gov/litigation/admin/2002/34-46405.htm" target="_blank">Xerox Accounting Manipulation</a> - Revenue recognition fraud at document technology company</li>
+                    <li><a href="https://www.investopedia.com/articles/economics/09/bear-stearns-collapse.asp" target="_blank">Bear Stearns Collapse</a> - Investment bank failure and emergency JPMorgan acquisition</li>
+                    <li><a href="https://www.youtube.com/watch?v=85cL1HisrNc" target="_blank">FTX Cryptocurrency Exchange Collapse (Video)</a> - Sam Bankman-Fried's $8 billion crypto fraud</li>
+                    <li><a href="https://www.federalreservehistory.org/essays/continental-illinois-bank" target="_blank">Continental Illinois Bank Failure</a> - The bank "too big to fail" that established bailout precedent</li>
+                </ul>
+            </div>
+
+            <div class="case-study-category">
+                <h3>💥 Financial Crises & Market Crashes (12 Cases)</h3>
+                <ul>
+                    <li><a href="https://www.federalreservehistory.org/essays/stock-market-crash-of-1929" target="_blank">1929 Stock Market Crash</a> - Black Tuesday and the Great Depression trigger</li>
+                    <li><a href="https://www.investopedia.com/articles/economics/09/subprime-market-2008.asp" target="_blank">2008 Subprime Mortgage Crisis</a> - Housing bubble collapse and global financial meltdown</li>
+                    <li><a href="https://www.youtube.com/watch?v=I_tbrr6451I" target="_blank">Asian Financial Crisis 1997 (Video)</a> - Currency devaluations and economic collapse across Asia</li>
+
+Dj, [22-09-2025 23:09]
+<li><a href="https://www.investopedia.com/articles/economics/08/russian-ruble-crisis-1998.asp" target="_blank">Russian Financial Crisis (1998)</a> - Ruble devaluation, government default, and global contagion</li>
+                    <li><a href="https://www.federalreservehistory.org/essays/black-monday-stock-market-crash-1987" target="_blank">Black Monday 1987</a> - Single-day 22% market crash and program trading</li>
+                    <li><a href="https://www.youtube.com/watch?v=QozGSS7QY_U" target="_blank">Dot-Com Bubble Burst (Video)</a> - Technology stock collapse 2000-2002, $5 trillion lost</li>
+                    <li><a href="https://www.investopedia.com/articles/economics/08/long-term-capital-management.asp" target="_blank">Long-Term Capital Management Collapse</a> - Nobel Prize-winning hedge fund near-collapse</li>
+                    <li><a href="https://www.youtube.com/watch?v=LEo-zHw562s" target="_blank">European Debt Crisis (Video)</a> - Sovereign debt crisis 2010-2012, Greece bailout</li>
+                    <li><a href="https://www.federalreservehistory.org/essays/oil-shock-of-1978-79" target="_blank">Oil Crisis 1979</a> - Energy price shock and global economic impact</li>
+                    <li><a href="https://www.investopedia.com/articles/economics/08/mexico-1994-financial-crisis.asp" target="_blank">Mexican Peso Crisis (1994)</a> - Currency devaluation and "Tequila Effect" contagion</li>
+                    <li><a href="https://www.youtube.com/watch?v=bx_LWm6_6tA" target="_blank">COVID-19 Market Crash 2020 (Video)</a> - Pandemic's unprecedented financial market impact</li>
+                    <li><a href="https://www.investopedia.com/articles/economics/08/japanese-financial-crisis.asp" target="_blank">Japanese Asset Bubble (1991)</a> - Real estate and stock market collapse, lost decades</li>
+                </ul>
+            </div>
+
+            <div class="case-study-category">
+                <h3>🏢 Corporate Finance & M&A Cases (15 Cases)</h3>
+                <ul>
+                    <li><a href="https://www.youtube.com/watch?v=YnOdULpV810" target="_blank">Disney's Acquisition of Marvel (Video)</a> - $4 billion strategic acquisition creating $20+ billion value</li>
+                    <li><a href="https://hbr.org/2020/01/the-case-against-mergers" target="_blank">Microsoft's Acquisition Strategy</a> - Tech industry consolidation and value creation</li>
+                    <li><a href="https://www.investopedia.com/articles/markets/011216/berkshire-hathaway-what-warren-buffetts-portfolio-looks-brka-brkb.asp" target="_blank">Berkshire Hathaway Investment Strategy</a> - Warren Buffett's value investing approach and portfolio</li>
+                    <li><a href="https://www.youtube.com/watch?v=2a9Lx9J8uSs" target="_blank">Amazon's Financial Evolution (Video)</a> - From unprofitable startup to $1+ trillion company</li>
+                    <li><a href="https://ocw.mit.edu/courses/15-414-financial-markets-fall-2003/resources/lec19/" target="_blank">MIT: Leveraged Buyouts Case Study</a> - Private equity transactions and financial engineering</li>
+                    <li><a href="https://www.sec.gov/Archives/edgar/data/320193/000119312517065791/d293630dex991.htm" target="_blank">Apple's Cash Management Strategy</a> - Corporate treasury management of $200+ billion cash</li>
+                    <li><a href="https://www.youtube.com/watch?v=VJX9ymv_vUQ" target="_blank">Tesla's Funding Journey (Video)</a> - Electric vehicle startup's path to profitability</li>
+                    <li><a href="https://www.investopedia.com/articles/markets/052316/ge-what-warren-buffett-sees.asp" target="_blank">General Electric's Decline</a> - Industrial conglomerate breakup and restructuring</li>
+                    <li><a href="https://hbsp.harvard.edu/inspiring-minds/student-resources/free-case-studies" target="_blank">
